@@ -8,4 +8,4 @@ from {{ ref('fct_orders_incremental') }}
 where order_status = 'delivered'
   and total_order_value is not null
   and total_item_value is not null
-  and abs(total_order_value - (total_item_value + total_freight)) > 0.05s
+  and abs(total_order_value - (total_item_value + total_freight)) > 0.05
