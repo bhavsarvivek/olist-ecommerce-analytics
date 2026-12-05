@@ -1,0 +1,32 @@
+name: dbt CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  dbt-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Set up Python and install dependencies
+        run: uv sync --frozen
+
+      - name: Validate dbt DAG and Jinja compilation
+        run: uv run dbt parse
+
+      - name: Run full dbt build (seeds, models, and tests)
+        run: uv run dbt build --full-refresh
+
+      - name: Verify incremental run pass
+        run: uv run dbt build

@@ -1,0 +1,17 @@
+# Python / Virtual Environment
+.venv/
+__pycache__/
+*.pyc
+
+# dbt Artifacts & Packages
+target/
+dbt_packages/
+logs/
+
+# Local DuckDB Database Files
+*.duckdb
+*.duckdb.wal
+
+# OS Files
+.DS_Store
+dbt_internal_packages/
