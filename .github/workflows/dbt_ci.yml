@@ -21,6 +21,9 @@ jobs:
 
       - name: Set up Python and install dependencies
         run: uv sync --frozen
+      
+      - name: Load raw seed data
+        run: uv run dbt seed --full-refresh --profiles-dir .
 
       - name: Validate dbt DAG and Jinja compilation
         run: uv run dbt parse --profiles-dir .
